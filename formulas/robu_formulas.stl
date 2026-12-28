@@ -1,0 +1,13 @@
+# Two signal STL Formulas
+
+# Signals
+signal x1, y1, v1, x2, y2, v2
+
+
+# Boundary
+outer_bounds := x1[t] > 0.5 and x1[t] < 10.5 and y1[t] > 0.5 and y1[t] < 10.5
+inner_bounds := x1[t] < 3.0 or x1[t] > 8.0 or y1[t] < 3.0 or y1[t] > 8.0 
+
+# Collision avoidance:
+param safe_dist = 4.0
+safe_1_2 := (x1[t] - x2[t]) * (x1[t] - x2[t]) + (y1[t] - y2[t]) * (y1[t] - y2[t]) > safe_dist
