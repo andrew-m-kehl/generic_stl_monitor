@@ -29,9 +29,7 @@ Launch Example:
 
 ros2 run stl_monitor generic_stl_monitor --ros-args \
   -p formula_string:=$'signal x, y, v\n is_moving := v[t] > 0.01\n' \
-  -p input_topics.turtle1.topic:=/turtle1/stl_input \
-  -p input_topics.turtle1.signal_names:="['x', 'y', 'v']" \
-  -p metrics_topic:=/stl_metrics \
+  -p signal_names:="['x', 'y', 'v']" \
   -p phi_names:="['is_moving']" \
   -p phi_lookaheads:="[0.0]"
 
@@ -53,6 +51,12 @@ Launch Example with formula and parameter file:
 
 ros2 run stl_monitor generic_stl_monitor --ros-args --params-file src/stl_monitor/formulas/1t_formulas.yaml \
                                                       -p formula_file:=src/stl_monitor/formulas/1t_formulas.stl
+
+                                                      
+ros2 run stl_monitor generic_stl_monitor --ros-args \
+  --params-file "$(ros2 pkg prefix stl_monitor)/share/stl_monitor/formulas/1t_formulas.yaml" \
+  -p formula_file:="$(ros2 pkg prefix stl_monitor)/share/stl_monitor/formulas/1t_formulas.stl"
+  
 */
 
 #include <rclcpp/rclcpp.hpp>

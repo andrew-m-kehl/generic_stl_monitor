@@ -1,9 +1,6 @@
 /*
 Robustness Driver (robustness_driver):
-Reactive closed-loop driver that steers a turtlesim robot around a square
-corridor defined by outer_bounds and inner_bounds STL formulas published on
-/stl_metrics, while cooperating with safety_supervisor speed scaling and
-head-on pull-over commands.
+Reactive closed-loop driver that steers a turtlesim robot around a square corridor defined by outer_bounds and inner_bounds STL formulas published on /stl_metrics, while cooperating with safety_supervisor speed scaling and head-on pull-over commands.
 
 Parameters:
     outer_formula_name (string, default: "outer_bounds") Outer wall STL label.
