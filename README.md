@@ -396,7 +396,7 @@ The launch files will launch multiple nodes without the need to open additional 
 1 Turtle tests the end-to-end functionality of single-agent STL monitoring and manual override trajectory recovery through the full system pipeline—from telemetry intake, multi-formula STLRom evaluation to discrete verdict detection and real-time robustness plotting.
 ##### Terminal:
 ```bash
-ros2 launch ros2_stl_eval 1_turtle.launch.py
+ros2 launch stl_monitor 1_turtle.launch.py
 ```
 Launches:
 ```text

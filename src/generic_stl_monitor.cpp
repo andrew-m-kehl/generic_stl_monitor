@@ -27,9 +27,11 @@ Parameters:
 
 Launch Example:
 
-ros2 run ros2_stl_eval generic_stl_monitor --ros-args \
+ros2 run stl_monitor generic_stl_monitor --ros-args \
   -p formula_string:=$'signal x, y, v\n is_moving := v[t] > 0.01\n' \
-  -p signal_names:="['x', 'y', 'v']" \
+  -p input_topics.turtle1.topic:=/turtle1/stl_input \
+  -p input_topics.turtle1.signal_names:="['x', 'y', 'v']" \
+  -p metrics_topic:=/stl_metrics \
   -p phi_names:="['is_moving']" \
   -p phi_lookaheads:="[0.0]"
 
@@ -49,8 +51,8 @@ Formula Names and lookahead_windows are kept in:    formulas.yaml
 
 Launch Example with formula and parameter file:
 
-ros2 run ros2_stl_eval generic_stl_monitor --ros-args --params-file src/ros2_stl_eval/config/stl_params.yaml \
-                                                      -p formula_file:=src/ros2_stl_eval/config/formulas.stl
+ros2 run stl_monitor generic_stl_monitor --ros-args --params-file src/stl_monitor/formulas/1t_formulas.yaml \
+                                                      -p formula_file:=src/stl_monitor/formulas/1t_formulas.stl
 */
 
 #include <rclcpp/rclcpp.hpp>
@@ -81,7 +83,7 @@ public:
         : Node(
             "stl_monitor_node",
             rclcpp::NodeOptions().automatically_declare_parameters_from_overrides(true))
-    {
+    {   RCLCPP_INFO(this->get_logger(), "Generic STL Starting");
         // 1. Declare or fetch ROS parameters.
         metrics_topic_ = get_or_declare<std::string>("metrics_topic", "/stl_metrics");
         formula_file_ = get_or_declare<std::string>("formula_file", "");
@@ -89,7 +91,7 @@ public:
         phi_names_ = get_or_declare<std::vector<std::string>>("phi_names", std::vector<std::string>{});
         phi_lookaheads_ = get_or_declare<std::vector<double>>("phi_lookaheads", std::vector<double>{});
         publish_rate_ = get_or_declare<double>("publish_rate", 0.0);
-        bench_log_interval_ = get_or_declare<int>("bench_log_interval", 0);
+        bench_log_interval_ = get_or_declare<int>("bench_log_interval", 1);
 
         // 2. Validate parameters.
         if (formula_file_.empty() && formula_string_.empty()) {
@@ -228,7 +230,7 @@ private:
     std::vector<double> phi_lookaheads_;
     double publish_rate_{0.0};
     double max_lookahead_{0.0};
-    int bench_log_interval_{0};
+    int bench_log_interval_{1};
     std::string formula_string_;
 
     // ROS interfaces

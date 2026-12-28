@@ -8,7 +8,7 @@ Outputs:
         Topic: /stl_input       - Publisher: std_msgs/msg/Float64MultiArray (Time, X, Y, V)
 
 Launch:
-ros2 run ros2_stl_eval turtlesim_adapter --ros-args \
+ros2 run stl_monitor turtlesim_adapter --ros-args \
   -r __node:=turtlesim_adapter_turtle1 \
   -r /turtle1/pose:=/turtle1/pose \
   -r /stl_input:=/turtle1/stl_input

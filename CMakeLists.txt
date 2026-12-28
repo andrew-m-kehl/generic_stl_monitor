@@ -54,10 +54,20 @@ if(NOT EXISTS "${STLROM_ABS_DIR}/build/libstlromlib.so")
     "  colcon build --symlink-install --cmake-args -DSTLROM_DIR=/full/path/to/STLRom")
 endif()
 
-target_include_directories(generic_stl_monitor SYSTEM PUBLIC
-  "${STLROM_ABS_DIR}/include"
-  "${STLROM_ABS_DIR}/src"
-  "${STLROM_ABS_DIR}/build"
+# target_include_directories(generic_stl_monitor SYSTEM PUBLIC
+#   "${STLROM_ABS_DIR}/include"
+#   "${STLROM_ABS_DIR}/src"
+#   "${STLROM_ABS_DIR}/build"
+# )
+
+target_compile_options(generic_stl_monitor PRIVATE
+  "-iquote${STLROM_ABS_DIR}/include"
+  "-iquote${STLROM_ABS_DIR}/src"
+  -Wno-unknown-pragmas
+  -Wno-reorder
+  -Wno-unused-parameter
+  -Wno-sign-compare
+  -Wno-unused-variable
 )
 
 target_link_directories(generic_stl_monitor PUBLIC
