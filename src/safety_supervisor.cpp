@@ -35,7 +35,7 @@ Parameters:
     pullover_sec   (double,   default: 3.5)             Head-on pull-over hold for max(i, j).
 
 To launch:
-ros2 run ros2_stl_eval safety_supervisor --ros-args \
+ros2 run stl_monitor safety_supervisor --ros-args \
   -p phi_names:="['safe_1_2', 'safe_1_3', 'safe_2_3']" \
   -p yield_scale:=0.3 \
   -p cooldown_sec:=2.0 \

@@ -33,30 +33,30 @@ ros2 run stl_monitor generic_stl_monitor --ros-args \
   -p phi_names:="['is_moving']" \
   -p phi_lookaheads:="[0.0]"
 
-2 Turtle Launch:
-ros2 run ros2_stl_eval generic_stl_monitor --ros-args \
-  -p formula_string:=$'signal x1, y1, v1, x2, y2, v2\n safe_1_2 := (x1[t] - x2[t]) * (x1[t] - x2[t]) + (y1[t] - y2[t]) * (y1[t] - y2[t]) > 2.25\n' \
-  -p input_topics.turtle1.topic:="/turtle1/stl_input" \
+Inline Launch for Two Turtles:
+
+ros2 run stl_monitor generic_stl_monitor --ros-args \
+  -p formula_string:=$'signal x1, y1, v1, x2, y2, v2\n1_is_moving := v1[t] > 0.01, 2_is_moving := v2[t] > 0.01, safe_1_2 := (x1[t] - x2[t]) * (x1[t] - x2[t]) + (y1[t] - y2[t]) * (y1[t] - y2[t]) > 2.25\n' \
+  -p input_topics.turtle1.topic:=/turtle1/stl_input \
   -p input_topics.turtle1.signal_names:="['x1', 'y1', 'v1']" \
-  -p input_topics.turtle2.topic:="/turtle2/stl_input" \
+  -p input_topics.turtle2.topic:=/turtle2/stl_input \
   -p input_topics.turtle2.signal_names:="['x2', 'y2', 'v2']" \
-  -p phi_names:="['safe_1_2']" \
-  -p phi_lookaheads:="[0.0]"
+  -p metrics_topic:=/stl_metrics \
+  -p phi_names:="['1_is_moving', '2_is_moving', 'safe_1_2']" \
+  -p phi_lookaheads:="[0.0, 0.0, 0.0]"
 
 Multiple formulas can be run simultaneously with the formula file and parameter file. 
 Formulas are kept in the formula file:              formulas.stl
 Formula Names and lookahead_windows are kept in:    formulas.yaml
 
+
 Launch Example with formula and parameter file:
 
-ros2 run stl_monitor generic_stl_monitor --ros-args --params-file src/stl_monitor/formulas/1t_formulas.yaml \
-                                                      -p formula_file:=src/stl_monitor/formulas/1t_formulas.stl
-
-                                                      
 ros2 run stl_monitor generic_stl_monitor --ros-args \
   --params-file "$(ros2 pkg prefix stl_monitor)/share/stl_monitor/formulas/1t_formulas.yaml" \
   -p formula_file:="$(ros2 pkg prefix stl_monitor)/share/stl_monitor/formulas/1t_formulas.stl"
-  
+
+                                                        
 */
 
 #include <rclcpp/rclcpp.hpp>

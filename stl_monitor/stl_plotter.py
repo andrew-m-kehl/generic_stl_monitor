@@ -12,14 +12,16 @@ Outputs:
     None (ROS topics) - Renders a live Matplotlib GUI window with one dynamic subplot per formula in phi_names.
 
 To launch:
-ros2 run ros2_stl_eval_plotter stl_plotter --ros-args --params-file src/ros2_stl_eval/config/stl_params.yaml \
-                                                      -p metrics_topic:=/stl_verdicts \
-                                                      -r /stl_metrics:=/stl_verdicts
+ros2 run stl_monitor stl_plotter --ros-args \
+  -p phi_names:="['1_is_moving', '2_is_moving', 'safe_1_2']" \
+  -p metrics_topic:=/stl_verdicts \
+  -r /stl_metrics:=/stl_verdicts
 
-To launch (inline, without YAML):
-ros2 run ros2_stl_eval_plotter stl_plotter --ros-args -p phi_names:="['is_moving', 'in_bounds', 'is_fast_enough']" \
-                                                      -p metrics_topic:=/stl_verdicts \
-                                                      -r /stl_metrics:=/stl_verdicts
+To launch with YAML file:
+ros2 run stl_monitor stl_plotter --ros-args \
+  --params-file "$(ros2 pkg prefix stl_monitor)/share/stl_monitor/formulas/1t_formulas.yaml" \
+  -p metrics_topic:=/stl_verdicts \
+  -r /stl_metrics:=/stl_verdicts
 """
 
 import rclpy

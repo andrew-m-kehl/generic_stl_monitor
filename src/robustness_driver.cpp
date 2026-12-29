@@ -13,6 +13,17 @@ Parameters:
     max_step_distance  (double, default: 1.50)           Maximum adaptive step.
     forward_speed      (double, default: 2.0)            Linear velocity.
     turn_speed         (double, default: 2.5)            Max angular velocity.
+
+To Launch turtle1:
+ros2 run stl_monitor robustness_driver --ros-args \
+    -p outer_formula_name:=outer_bounds \
+    -p inner_formula_name:=inner_bounds \
+    -p direction:=CCW \
+    -p threshold:=1.0 \
+    -p turn_angle_deg:=35.0 \
+    -p step_distance:=0.75 \
+    -p forward_speed:=3.0 \
+    -p turn_speed:=2.0
 */
 
 #include <algorithm>

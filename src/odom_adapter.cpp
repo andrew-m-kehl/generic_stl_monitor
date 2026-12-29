@@ -9,7 +9,7 @@ Outputs:
         Topic: /stl_input - Publisher : std_msgs/msg/Float64MultiArray (Time, X, Y, V)
 
 Launch:
-ros2 run driver odom_adapter --ros-args -p odom_topic:=/robot1/odom
+ros2 run stl_monitor odom_adapter --ros-args -p odom_topic:=/robot1/odom
 */
 
 #include <rclcpp/rclcpp.hpp>

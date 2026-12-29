@@ -25,17 +25,14 @@ Parameters:
     waypoints_y      (double[], default: [])   Loop Y coordinates (paired by shorter length).
     speed_multiplier (double,   default: 1.0)  Scales base 2.0 lin / 1.5 ang; <= 0 -> 1.0.
 
-To Launch:
-ros2 run driver odom_driver --ros-args \
+To Launch turtle1:
+ros2 run stl_monitor odom_driver --ros-args \
   -p waypoints_x:="[2.0, 8.0, 8.0, 2.0]" \
   -p waypoints_y:="[2.0, 2.0, 8.0, 8.0]" \
-  -p speed_multiplier:=2.5
-
-For turtleN (N > 1), remap /turtle1/{pose,cmd_vel,speed_scale,avoid_offset}
-to /turtleN/... (and /manual_override if you want per-turtle override).
+  -p speed_multiplier:=1.5
 
 To Launch turtle2:
-ros2 run driver odom_driver --ros-args \
+ros2 run stl_monitor odom_driver --ros-args \
   -r __node:=odom_driver_turtle2 \
   -r /turtle1/pose:=/turtle2/pose \
   -r /turtle1/cmd_vel:=/turtle2/cmd_vel \
@@ -45,21 +42,6 @@ ros2 run driver odom_driver --ros-args \
   -p waypoints_y:="[2.0, 8.0, 8.0, 2.0]" \
   -p speed_multiplier:=2.5
 
-Launch file (Turtle1 does not have remappings):
-Node(
-    package='driver',
-    executable='odom_driver',
-    name='odom_driver_turtle2',
-    parameters=[
-        {'waypoints_x:="[2.0, 2.0, 8.0, 8.0]'},
-        {'waypoints_y:="[2.0, 8.0, 8.0, 2.0]'},
-        {'speed_multiplier': 2.0},
-    ],
-    remappings=[
-        ('/turtle1/pose', '/turtle2/pose'),
-        ('/turtle1/cmd_vel', '/turtle2/cmd_vel'),
-        ('/turtle1/speed_scale', '/turtle2/speed_scale'),
-        ('/turtle1/avoid_offset', f'/turtle2/avoid_offset'),
 */
 
 #include <chrono>

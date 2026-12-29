@@ -14,7 +14,7 @@ ros2 run stl_monitor turtlesim_adapter --ros-args \
   -r /stl_input:=/turtle1/stl_input
 
 Launch for Turtle2:
-ros2 run ros2_stl_eval turtlesim_adapter --ros-args \
+ros2 run stl_monitor turtlesim_adapter --ros-args \
   -r __node:=turtlesim_adapter_turtle2 \
   -r /turtle1/pose:=/turtle2/pose \
   -r /stl_input:=/turtle2/stl_input

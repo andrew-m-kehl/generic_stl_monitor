@@ -11,14 +11,19 @@ Outputs:
     Topic: /stl_verdicts (configurable via verdicts_topic) - 
     Publisher: std_msgs::msg::Float64MultiArray - Array formatted as [t, state_0, state_1, ...] where 1 = SATISFIED and 0 = VIOLATED/UNCERTAIN.
 
-To launch:
-ros2 run ros2_stl_eval event_listener --ros-args --params-file src/ros2_stl_eval/config/stl_params.yaml
+To Launch for one turtle:
 
-To Launch: (inline without YAML):
-ros2 run ros2_stl_eval event_listener --ros-args \
+ros2 run stl_monitor event_listener --ros-args \
   -p metrics_topic:=/stl_metrics \
   -p verdicts_topic:=/stl_verdicts \
-  -p phi_names:="['is_moving', 'in_bounds', 'is_fast_enough']"
+  -p phi_names:="['is_moving', 'in_zone', 'is_fast_enough']"
+
+To Launch for two turtles:
+
+ros2 run stl_monitor event_listener --ros-args \
+  -p metrics_topic:=/stl_metrics \
+  -p verdicts_topic:=/stl_verdicts \
+  -p phi_names:="['1_is_moving', '2_is_moving', 'safe_1_2']"
 */
 
 #include <rclcpp/rclcpp.hpp>
