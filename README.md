@@ -32,9 +32,6 @@ git clone [https://github.com/andrew-m-kehl/generic_stl_monitor](https://github.
 ### Create the workspace
  In your ros2_ws, create a deps directory for STLRom and a src directory for stl_monitor.
 
-```bash
-mkdir -p ~/ros2_ws/deps ~/ros2_ws/src
-```
 ```text
 ros2_ws/
 ├── deps/
@@ -43,14 +40,15 @@ ros2_ws/
 
 ### Clone the STLRom repository in the deps/ folder.
 ```bash
-cd ~/ros2_ws/deps
+cd /ros2_ws/deps/
 git clone https://github.com/decyphir/STLRom
 ```
 
 ### Clone the stl_monitor repository in the src/ folder
 ```bash
-cd ~/ros2_ws/src
-git clone https://github.com/andrew-m-kehl/generic_stl_monitor
+cd ..
+cd /ros2_ws/src/
+git clone https://github.com/andrew-m-kehl/stl_monitor
 ```
 
 
@@ -62,14 +60,6 @@ ros2_ws/
 │   └── STLRom/
 └── src/
     └── stl_monitor/
-        ├── README.md
-        ├── waypoints/
-        │   ├── waypoints_Bsquare_CCW.yaml
-        │   ├── waypoints_Bsquare_CW.yaml
-        │   ├── waypoints_BSsquare_CCW.yaml
-        │   ├── waypoints_Ssquare_CCW.yaml
-        │   ├── waypoints_Ssquare_CW.yaml
-        │   └── waypoints_track_CCW.yaml
         ├── formulas/
         │   ├── 1t_formulas.yaml
         │   ├── 1t_formulas.stl
@@ -101,24 +91,35 @@ ros2_ws/
         │   ├── __init__.py
         │   └── stl_plotter.py
         ├── test/
+        ├── waypoints/
+        │   ├── waypoints_Bsquare_CCW.yaml
+        │   ├── waypoints_Bsquare_CW.yaml
+        │   ├── waypoints_BSsquare_CCW.yaml
+        │   ├── waypoints_Ssquare_CCW.yaml
+        │   ├── waypoints_Ssquare_CW.yaml
+        │   └── waypoints_track_CCW.yaml
+        ├── .gitignore
         ├── CMakeLists.txt
-        └── package.xml
+        ├── package.xml
+        └── README.md
 ```
 
 ### Build the STLRom Library
 
-Compile `STLRom` from source before building the ROS 2 package:
+Compile `STLRom` before building the ROS 2 package:
 
 ```bash
-cd ~/ros2_ws/deps/STLRom
+cd /ros2_ws/deps/STLRom
 cmake -B build
 cmake --build build
 ```
+If any errors occur or if files are missing, check the STLRom README.md for file dependencies.
 
 ### Build the ROS 2 Workspace
 
 ```bash
-cd ~/ros2_ws
+cd /ros2_ws
+touch deps/COLCON_IGNORE
 colcon build --symlink-install
 source install/setup.bash
 ```
@@ -127,6 +128,11 @@ Confirm all executables registered cleanly:
 
 ```bash
 ros2 pkg executables stl_monitor
+```
+
+Test a 2-Turtle sim launch file:
+```bash
+ros2 launch stl_monitor 2_turtle_ot.launch.py
 ```
 
 ## 2. System Workflow
